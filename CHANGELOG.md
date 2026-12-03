@@ -9,6 +9,16 @@ suite; the `0.0.1` release targets the `0.0.53` line of `pain001`.
 
 ## [Unreleased]
 
+### Changed
+
+- certifi 2026.11.20 in the audit, build and docs sets, in place of
+  Dependabot #77. The requirement inputs raise their floor to it, and
+  the hashed sets were regenerated with `uv pip compile` so their
+  platform markers stay universal.
+- CI actions: github/codeql-action 4.39.5, sigstore/cosign-installer
+  4.1.4 and anchore/sbom-action 0.24.4, in place of Dependabot #78.
+  Every action stays pinned by commit SHA.
+
 ## [0.0.91] - 2026-11-25
 
 ### Changed
