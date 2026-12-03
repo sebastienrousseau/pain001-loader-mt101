@@ -9,8 +9,21 @@ suite; the `0.0.1` release targets the `0.0.53` line of `pain001`.
 
 ## [Unreleased]
 
+## [0.0.92] - 2026-12-03
+
 ### Changed
 
+- `KEYS.asc` trusts a third maintainer signing key,
+  `SHA256:YW6A305mrqvkDIkp1SY4E3K3kUlgnQx3vm3pSoYfu/0`
+  (ECDSA P-256, held in Secretive on rousseau-mb-neo), which signs
+  this release's commits and tag, so `git verify-tag` against
+  `KEYS.asc` succeeds for them.
+- Release 0.0.92 in lockstep with the pain001 suite.
+- Requires pain001 0.0.92, the suite version this release ships in
+  lockstep with. Suite Consistency pins the core's ecosystem check at
+  `d1fa880`, the pain001 0.0.92 release.
+- The hash-pinned sets move pain001 to 0.0.92 and pyyaml from 6.0.3
+  to 6.0.4, the floor pain001 0.0.92 now declares; nothing else moves.
 - certifi 2026.11.20 in the audit, build and docs sets, in place of
   Dependabot #77. The requirement inputs raise their floor to it, and
   the hashed sets were regenerated with `uv pip compile` so their
