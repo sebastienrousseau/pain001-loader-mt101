@@ -9,6 +9,21 @@ suite; the `0.0.1` release targets the `0.0.53` line of `pain001`.
 
 ## [Unreleased]
 
+## [0.0.93] - 2026-12-04
+
+### Changed
+
+- Release 0.0.93 in lockstep with the pain001 suite.
+- Requires pain001 0.0.93, the suite version this release ships in
+  lockstep with. Suite Consistency pins the core's ecosystem check at
+  `8d2058a`, the pain001 0.0.93 release.
+- The hash-pinned sets move pain001 to 0.0.93; nothing else moves.
+- SPDX headers, `CITATION.cff` and the package authors name the
+  maintainer's GitHub noreply address in place of the personal one,
+  as the core does. `KEYS.asc` is unchanged, so existing signed tags
+  still verify. `tests/test_suite_conformance.py` is the core's new
+  canonical copy, whose SPDX line changed the same way.
+
 ## [0.0.92] - 2026-12-03
 
 ### Changed
