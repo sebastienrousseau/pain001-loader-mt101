@@ -65,7 +65,7 @@
 pip install pain001-loader-mt101
 ```
 
-> **Latest release: v0.0.93**: released with pain001 0.0.93. The parser
+> **Latest release: v0.0.94**: released with pain001 0.0.94. The parser
 > and the records it emits are unchanged; the package now requires
 > pain001 0.0.93.
 

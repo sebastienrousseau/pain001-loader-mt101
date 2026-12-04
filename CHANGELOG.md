@@ -9,6 +9,8 @@ suite; the `0.0.1` release targets the `0.0.53` line of `pain001`.
 
 ## [Unreleased]
 
+## [0.0.94] - Unreleased
+
 ## [0.0.93] - 2026-12-04
 
 ### Changed
