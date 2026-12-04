@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # Spelling for the docs-lint job (codespell, configured in pyproject.toml).
 # Same version as the pain001 core's docs-lint job and the pre-commit hook.

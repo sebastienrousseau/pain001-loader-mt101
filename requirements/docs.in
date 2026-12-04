@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # Sphinx toolchain for docs.yml. The package installs with --no-deps on
 # top, so autodoc imports the real code and its pain001 dependency.
 # Regenerate with: make pip-compile
-pain001>=0.0.92,<1
+pain001>=0.0.93,<1
 sphinx>=7
 furo>=2024
 myst-parser>=3

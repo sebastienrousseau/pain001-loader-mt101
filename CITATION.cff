@@ -10,9 +10,9 @@ abstract: >-
 authors:
   - family-names: Rousseau
     given-names: Sebastien
-    email: sebastian.rousseau@gmail.com
-version: "0.0.92"
-date-released: "2026-12-03"
+    email: sebastienrousseau@users.noreply.github.com
+version: "0.0.93"
+date-released: "2026-12-04"
 # Dual-licensed, at the user's option (LICENSE, LICENSE-APACHE,
 # LICENSE-MIT). CFF 1.2.0 takes SPDX licence identifiers, not an SPDX
 # expression; a list of several means the work is available under any of
