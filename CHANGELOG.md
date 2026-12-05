@@ -9,7 +9,23 @@ suite; the `0.0.1` release targets the `0.0.53` line of `pain001`.
 
 ## [Unreleased]
 
-## [0.0.94] - Unreleased
+## [0.0.94] - 2026-12-05
+
+### Changed
+
+- Release 0.0.94 in lockstep with the pain001 suite.
+- Requires pain001 0.0.94, the suite version this release ships in
+  lockstep with. Suite Consistency pins the core's ecosystem check at
+  `ab0d84c`, the pain001 0.0.94 release.
+- The hash-pinned sets move pain001 to 0.0.94; nothing else moves.
+
+### Fixed
+
+- `requirements/lint.txt` pinned rpds-py 0.30.0 while
+  `requirements/test.txt` pinned 2026.9.1, so `make install` silently
+  downgraded rpds-py under the test tree and one resolve of both sets
+  failed. The lint lock now pins 2026.9.1 too, and the two sets
+  install together.
 
 ## [0.0.93] - 2026-12-04
 
