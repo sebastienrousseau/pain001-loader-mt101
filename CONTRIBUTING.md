@@ -42,11 +42,12 @@ ones, which is exactly where a parser earns its keep.
 ## Shared files
 
 `tests/test_suite_conformance.py` and
-`tests/test_suite_conformance_tooling.py` are shared across the pain001
-suite. **Do not edit them here.** They are copied from one canonical set,
-and a local edit fails that file's `test_this_file_is_the_canonical_copy`
-by design: no repository
-can quietly weaken a shared gate. `scripts/release_notes.py` and its test
+`tests/test_suite_conformance_tooling.py` are shared across the suite
+repositories. **Do not edit them here.** They are generated from
+canonical copies in code-portfolio-compliance (`suite_conformance/`,
+rolled out with `tools/suite_rollout.py`) and edited there only, and a
+local edit fails that file's `test_this_file_is_the_canonical_copy` by
+design: no repository can quietly weaken a shared gate. `scripts/release_notes.py` and its test
 are vendored from the core in the same way.
 
 ## Benchmarks

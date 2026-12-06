@@ -46,5 +46,8 @@ follow them too. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
 
 ## Leave alone
 
-- `tests/test_suite_conformance.py` is a byte-identical copy shared
-  across the suite; change it upstream, not here.
+- `tests/test_suite_conformance.py` and
+  `tests/test_suite_conformance_tooling.py` are byte-identical copies
+  of the canonical ones in code-portfolio-compliance
+  (`suite_conformance/`, rolled out with `tools/suite_rollout.py`),
+  shared across the suite repositories; change them there, not here.

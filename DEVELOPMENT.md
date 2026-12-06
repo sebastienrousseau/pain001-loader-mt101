@@ -88,7 +88,8 @@ tests/
   test_check_complexity.py    scripts/check_complexity.py and its baseline ratchet
   test_mutation_gate.py       scripts/mutation_gate.py
   test_release_notes.py       scripts/release_notes.py (vendored from pain001)
-  test_suite_conformance.py   the family-wide rules; vendored byte-identical, do not edit
+  test_suite_conformance*.py  the family-wide rules; vendored byte-identical from
+                              code-portfolio-compliance, edited there only
 examples/                     numbered, runnable scripts
 benches/                      throughput as a message grows
 fuzz/                         the Atheris harness and its corpus; fixed-bug inputs
