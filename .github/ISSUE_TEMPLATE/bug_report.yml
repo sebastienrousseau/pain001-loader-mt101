@@ -14,7 +14,7 @@ body:
     id: version
     attributes:
       label: pain001-loader-mt101 version
-      placeholder: "0.0.94"
+      placeholder: "0.0.95"
     validations:
       required: true
   - type: dropdown
