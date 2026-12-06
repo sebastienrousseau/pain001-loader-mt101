@@ -69,7 +69,7 @@ packages = ["pain001_loader_mt101"]
 # The vendored conformance test carries a sha256 of its own
 # bytes, so `ruff format` rewriting it would invalidate the
 # very check it exists to make. Maintained centrally.
-extend-exclude = ["tests/test_suite_conformance.py"]
+extend-exclude = ["tests/test_suite_conformance*.py"]
 line-length = 88
 target-version = "py311"
 
