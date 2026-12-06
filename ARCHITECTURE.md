@@ -35,7 +35,7 @@ message goes through the same three checks as any other input.
 | **Examples** | `examples/` | Runnable scripts, executed by `tests/test_examples.py` and in CI |
 | **Benchmarks** | `benches/` | Parse throughput and its scaling |
 | **Scripts** | `scripts/` | Release and CI gates (version agreement, complexity, mutation score, release notes), held to the same 100% coverage floor as the package |
-| **Suite** | `.github/workflows/suite-consistency.yml`, `tests/test_suite_conformance.py` | The shared checks every suite member carries; the daily publication audit runs the core's checker |
+| **Suite** | `.github/workflows/suite-consistency.yml`, `tests/test_suite_conformance.py`, `tests/test_suite_conformance_tooling.py` | The shared checks every suite member carries; the daily publication audit runs the core's checker |
 
 ## Key design decisions
 
