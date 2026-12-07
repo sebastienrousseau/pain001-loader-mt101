@@ -3,7 +3,7 @@
 # Sphinx toolchain for docs.yml. The package installs with --no-deps on
 # top, so autodoc imports the real code and its pain001 dependency.
 # Regenerate with: make pip-compile
-pain001>=0.0.95,<1
+pain001>=0.0.96,<1
 sphinx>=7
 furo>=2024
 myst-parser>=3
@@ -12,4 +12,4 @@ certifi>=2026.11.20
 # soupsieve (via furo's beautifulsoup4) before 4.0.0 has a polynomial-time
 # DoS in the descendant combinator (GHSA-mmhr-3c5m-f64f); 4.x needs
 # Python 3.11.5, so the docs set compiles from 3.11.5.
-soupsieve>=4.1.2
+soupsieve>=4.1.4
