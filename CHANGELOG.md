@@ -7,10 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This package's version follows the [`pain001`](https://github.com/sebastienrousseau/pain001)
 suite; the `0.0.1` release targets the `0.0.53` line of `pain001`.
 
-## [Unreleased]
+## [0.0.96] - 2026-12-07
 
 ### Changed
 
+- Release 0.0.96 in lockstep with the pain001 suite. The parser and
+  the records it emits are unchanged since 0.0.95.
+- Requires pain001 0.0.96, the suite version this release ships in
+  lockstep with. Suite Consistency pins the core's ecosystem check at
+  `54a865e`, the pain001 0.0.96 release.
+- Dependency updates from Dependabot #86 to #90: hypothesis
+  6.170.33, soupsieve 4.1.4, mutmut 3.10.0 and filelock 4.3.3 in the
+  hash-pinned development sets, and two GitHub Actions in the
+  docs-lint and release workflows.
 - The shared suite conformance file is split by theme into
   `tests/test_suite_conformance.py` (versioning, the coverage gate, the
   Python floor) and `tests/test_suite_conformance_tooling.py` (shipped

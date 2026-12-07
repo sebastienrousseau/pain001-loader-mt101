@@ -49,6 +49,6 @@ disclosure process in [SECURITY.md](SECURITY.md).
 
 | Version | Supported? |
 | :--- | :--- |
-| 0.0.95 (latest) | ✅ |
+| 0.0.96 (latest) | ✅ |
 
-Requires Python 3.11+ and `pain001 >= 0.0.95`.
+Requires Python 3.11+ and `pain001 >= 0.0.96`.
