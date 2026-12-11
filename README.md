@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-loader-mt101/main/.github/demo.gif" alt="pain001-loader-mt101 demo: the MT101 text in examples/01_minimal_parse.py, the pain.001 records it prints with party data redacted, then a :30: date of 30 February rejected with a ValueError" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-loader-mt101/v1/images/demo-0.0.97.gif" alt="pain001-loader-mt101 demo: the MT101 text in examples/01_minimal_parse.py, the pain.001 records it prints with party data redacted, then a :30: date of 30 February rejected with a ValueError" width="100%" />
 </p>
 
 ---
@@ -65,21 +65,34 @@
 pip install pain001-loader-mt101
 ```
 
-> **Latest release: v0.0.96**: released with pain001 0.0.96. The parser
+> **Latest release: v0.0.97**: released with pain001 0.0.97. The parser
 > and the records it emits are unchanged; the package now requires
-> pain001 0.0.96.
+> pain001 0.0.97.
 
-The package pulls in [`pain001`][core] (0.0.96 or newer, below 1) and
+The package pulls in [`pain001`][core] (0.0.97 or newer, below 1) and
 nothing else. There is no command-line entry point: it is a library.
+
+Because it is a pure-Python library with no CLI executable, standalone static
+(`musl`) binaries, shell completions, manpage files and container runtime
+images are not applicable. Downstream packagers can stage licence files and
+build metadata via `make DESTDIR=/tmp/stage install`; Repology tracking status
+and distro packaging instructions live in
+[`docs/packaging.md`](docs/packaging.md).
 
 ---
 
 ## Requirements
 
 - Python 3.11 or newer, tested in CI on 3.11, 3.12, 3.13 and 3.14 on
-  Linux ([toolchain policy](docs/POLICIES.md)).
-- `pain001` 0.0.96 or newer on the 0.x line.
-- Pure Python, so any platform CPython runs on; CI exercises Linux only.
+  Linux and macOS ([toolchain policy](docs/POLICIES.md)).
+- `pain001` 0.0.97 or newer on the 0.x line.
+- Pure Python, so any platform CPython runs on.
+
+| Axis | Minimum toolchain policy |
+| :--- | :--- |
+| Python floor | `>= 3.11` (matches the `pain001` suite minimum toolchain) |
+| CI matrix | CPython 3.11, 3.12, 3.13 and 3.14 on Linux (`ubuntu-latest`) and macOS (`macos-latest`) |
+| Floor raise rule | Raised only when an upstream Python minor reaches end-of-life or a security fix requires it, recorded in [`docs/POLICIES.md`](docs/POLICIES.md) and `CHANGELOG.md` |
 
 ---
 
@@ -311,7 +324,9 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 [Developer docs](DEVELOPMENT.md) ·
 [Family map](#the-pain001-loader-mt101-ecosystem)
 
-Also: [Architecture](ARCHITECTURE.md) · [Decisions](docs/adr/index.md) ·
+Also: [Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) ·
+[Migration guide](docs/MIGRATION.md) · [Packaging](docs/packaging.md) ·
+[Architecture](ARCHITECTURE.md) · [Decisions](docs/adr/index.md) ·
 [Policies](docs/POLICIES.md) · [Changelog](CHANGELOG.md) ·
 [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md) ·
 [Support](SUPPORT.md)

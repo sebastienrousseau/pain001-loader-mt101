@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # Changelog
 
 All notable changes to this project will be documented in this file.
@@ -6,6 +8,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This package's version follows the [`pain001`](https://github.com/sebastienrousseau/pain001)
 suite; the `0.0.1` release targets the `0.0.53` line of `pain001`.
+
+## [0.0.97] - 2026-12-11
+
+### Added
+
+- Tier L3 portfolio compliance alignment (`.compliance.yml`, `GNUmakefile`
+  `PREFIX`/`DESTDIR` staged install contract, `pkg/` verification and
+  packaging docs, `docs/MIGRATION.md`, `docs/packaging.md`,
+  `dependency-baseline.json`, and digest-pinned `.devcontainer/Dockerfile`).
+- In-house standard-library CI gates: AST public-API breakage checker
+  (`scripts/check_api.py`, `make api`), non-increasing third-party dependency
+  ratchet (`scripts/check_dependencies.py`, `make dependencies`), offline
+  Markdown/HTML link and author-link validator (`scripts/check_links.py`,
+  `make linkcheck`), and reproducible double-build SHA-256 check
+  (`scripts/check_reproducible.py`, `make reproducible`).
+- ClusterFuzzLite continuous PR fuzzing (`.clusterfuzzlite/`,
+  `.github/workflows/cflite-pr.yml`).
+
+### Changed
+
+- Moved the README demo URL to `cloudcdn.pro`, added the minimum-toolchain
+  policy matrix and family implementation-plan link, expanded the CI test
+  matrix across `ubuntu-latest` and `macos-latest`, and aligned
+  `.github/pull_request_template.md` with the canonical portfolio template.
 
 ## [0.0.96] - 2026-12-07
 

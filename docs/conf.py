@@ -43,3 +43,9 @@ html_show_copyright = False
 html_context = {"author_year": "2026"}
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
+
+linkcheck_ignore = [
+    r"https://github\.com/sebastienrousseau/pain001-loader-mt101/(blob|tree)/main/",
+    r"https://github\.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN\.md",
+    r"https://cloudcdn\.pro/.*",
+]
