@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # pain001-loader-mt101
 
 SWIFT MT101 to ISO 20022 pain.001 records, as a loader plugin for the
@@ -17,6 +19,8 @@ development
 BENCHMARKS
 COMPARISON
 POLICIES
+MIGRATION
+packaging
 adr/index
 changelog
 ```

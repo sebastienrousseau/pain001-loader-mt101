@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 PROJECT = "pain001-loader-mt101"
-RAW = f"https://raw.githubusercontent.com/sebastienrousseau/{PROJECT}/main/"
+DEMO_URL = f"https://cloudcdn.pro/{PROJECT}/v1/images/demo-0.0.97.gif"
 
 HEADINGS = [
     "Contents",
@@ -60,7 +60,7 @@ def test_every_badge_is_28_pixels_high() -> None:
 
 def test_the_demo_sits_under_the_badges_and_exists() -> None:
     demo = _text().split('<p align="center">')[4]
-    assert f'src="{RAW}.github/demo.gif"' in demo
+    assert f'src="{DEMO_URL}"' in demo
     assert (ROOT / ".github" / "demo.gif").is_file()
     assert (ROOT / ".github" / "demo.tape").is_file()
 
@@ -70,8 +70,7 @@ def test_every_image_is_an_absolute_url() -> None:
     sources = re.findall(r'(?:src|srcset)="([^"]+)"', _text())
     assert sources
     assert all(source.startswith("https://") for source in sources), sources
-    tree = [s.removeprefix(RAW) for s in sources if s.startswith(RAW)]
-    assert all((ROOT / path).is_file() for path in tree), tree
+    assert not any("raw.githubusercontent.com" in s for s in sources), sources
 
 
 def test_the_quick_start_runs_and_validates() -> None:

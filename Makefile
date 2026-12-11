@@ -8,17 +8,23 @@ PY ?= .venv/bin/python
 BIN := $(dir $(PY))
 PKG := pain001_loader_mt101
 
-.PHONY: help install test cov lint format typecheck docstrings examples complexity audit verify-versions pip-compile fuzz demo check clean docs docs-lint mutate
+.PHONY: help dev-install test cov lint format typecheck docstrings examples \
+	complexity audit verify-versions dependencies api linkcheck \
+	reproducible pip-compile fuzz demo check clean docs docs-lint mutate
 
 help: ## Show this help.
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
-		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
+	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort -u | \
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
 
-install: ## Create/refresh .venv from the hash-pinned test and lint trees.
+dev-install: ## Create/refresh .venv from the hash-pinned test and lint trees.
 	python3 -m venv .venv
 	$(PY) -m pip install --require-hashes -r requirements/test.txt
 	$(PY) -m pip install --require-hashes -r requirements/lint.txt
 	$(PY) -m pip install --no-deps -e .
+
+ifndef GNUMAKEFILE_LOADED
+install: dev-install ## Create/refresh .venv from the hash-pinned test and lint trees.
+endif
 
 test: ## Run the test suite with the 100% coverage gate.
 	$(PY) -m pytest
@@ -58,6 +64,18 @@ audit: ## pip-audit every hash-pinned requirements file (needs requirements/audi
 verify-versions: ## Every restatement of the version agrees with pyproject.toml.
 	$(PY) scripts/verify_versions.py
 
+dependencies: ## Enforce non-increasing third-party dependency baseline.
+	$(PY) scripts/check_dependencies.py
+
+api: ## Check public Python API against the newest release tag.
+	$(PY) scripts/check_api.py
+
+linkcheck: ## Validate Markdown links, anchors, CDN images and HTML author links.
+	$(PY) scripts/check_links.py
+
+reproducible: ## Build wheel and sdist twice under SOURCE_DATE_EPOCH and compare SHA-256.
+	$(PY) scripts/check_reproducible.py
+
 # The docs set compiles from Python 3.11.5 (soupsieve 4 needs it, see
 # requirements/docs.in). PIP_COMPILE_FLAGS passes extra uv flags, for
 # example PIP_COMPILE_FLAGS="-P myst-parser" to lift one existing pin.
@@ -81,7 +99,7 @@ fuzz: ## Atheris for FUZZ_SECONDS (default 60); Linux x86_64, needs requirements
 demo: ## Re-render .github/demo.gif from .github/demo.tape (needs vhs).
 	vhs .github/demo.tape
 
-check: lint typecheck complexity verify-versions test docstrings examples ## Run every gate CI runs on a pull request.
+check: lint typecheck complexity verify-versions dependencies api linkcheck test docstrings examples ## Run every gate CI runs on a pull request.
 
 clean: ## Remove caches and build artefacts.
 	rm -rf .pytest_cache .mypy_cache .ruff_cache .coverage build dist *.egg-info

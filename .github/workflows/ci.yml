@@ -11,11 +11,12 @@ permissions:
 
 jobs:
   test:
-    name: Test (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, macos-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,6 +41,9 @@ jobs:
       - name: Run tests with 100% line and branch coverage gate
         run: pytest --cov-report=xml
 
+      - name: Validate README and execute Quick Start install snippet
+        run: pytest tests/test_readme_template.py -v --no-cov
+
       # Not a timing gate -- wall-clock is not comparable between
       # runners. This proves the benchmark still runs against the
       # current API rather than rotting into a file that reads as
@@ -63,7 +67,7 @@ jobs:
       - name: Upload benchmark results
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: benchmarks-py${{ matrix.python-version }}
+          name: benchmarks-${{ matrix.os }}-py${{ matrix.python-version }}
           path: .benchmarks/
 
       - name: Run examples end-to-end
@@ -95,6 +99,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
@@ -117,6 +122,15 @@ jobs:
 
       - name: Mypy
         run: mypy pain001_loader_mt101/ scripts/
+
+      - name: Non-increasing dependency baseline
+        run: python scripts/check_dependencies.py
+
+      - name: Public API breakage check (griffe-equivalent stdlib AST)
+        run: python scripts/check_api.py
+
+      - name: Link and anchor check (linkcheck)
+        run: python scripts/check_links.py
 
   # The native advisory audit over every hash-pinned requirements file, so
   # a published advisory against pain001 or anything it pulls in fails the
@@ -169,3 +183,49 @@ jobs:
         run: |
           python scripts/check_complexity.py
           complexipy pain001_loader_mt101 scripts benches examples fuzz --max-complexity-allowed 15 --quiet
+
+  staged-install:
+    name: Staged Unix install (GNUmakefile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify make DESTDIR install and uninstall
+        run: |
+          make DESTDIR="$RUNNER_TEMP/stage" install
+          test -s "$RUNNER_TEMP/stage/usr/local/share/licenses/pain001-loader-mt101/LICENSE"
+          make DESTDIR="$RUNNER_TEMP/stage" uninstall
+
+  reproducible:
+    name: Reproducible wheel and sdist build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install build tooling (hash-pinned)
+        run: pip install --require-hashes -r requirements/build.txt
+
+      - name: Build twice under SOURCE_DATE_EPOCH and compare SHA-256
+        run: python scripts/check_reproducible.py
+
+  devcontainer:
+    name: Devcontainer smoke build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build devcontainer image and verify Python toolchain
+        run: |
+          docker build -f .devcontainer/Dockerfile -t pain001-loader-mt101-devcontainer .devcontainer
+          docker run --rm pain001-loader-mt101-devcontainer python3 --version
