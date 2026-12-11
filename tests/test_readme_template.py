@@ -16,7 +16,12 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 PROJECT = "pain001-loader-mt101"
-DEMO_URL = f"https://cloudcdn.pro/{PROJECT}/v1/images/demo-0.0.97.gif"
+LOGO_URL = f"https://cloudcdn.pro/{PROJECT}/v1/logos/{PROJECT}.svg"
+DEMO_URL = f"https://cloudcdn.pro/{PROJECT}/v1/images/demo-0.0.98.gif"
+COPYRIGHT_LINE = (
+    'Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" '
+    'rel="author">Sebastien Rousseau</a>.'
+)
 
 HEADINGS = [
     "Contents",
@@ -53,9 +58,13 @@ def test_no_template_placeholder_is_left() -> None:
 
 
 def test_every_badge_is_28_pixels_high() -> None:
-    row = _text().split('<p align="center">')[3]
+    text = _text()
+    assert f'src="{LOGO_URL}"' in text
+    assert "\u2014" not in text
+    assert text.rstrip().endswith(COPYRIGHT_LINE)
+    row = text.split('<p align="center">')[3]
     badges = re.findall(r"<img [^>]*>", row)
-    assert len(badges) >= 6
+    assert len(badges) == 6
     assert all('height="28"' in badge for badge in badges)
 
 

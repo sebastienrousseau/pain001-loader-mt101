@@ -30,6 +30,7 @@ Usage: python3 scripts/verify_versions.py
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -117,8 +118,17 @@ def _floor_sources(root: Path) -> list[str]:
     return sorted(found | set(FLOOR_REQUIRED))
 
 
+def _allowed_floors(expected: str) -> set[str]:
+    """Accept ``expected`` always, plus ``patch - 1`` off ``refs/tags/v*``."""
+    if os.environ.get("GITHUB_REF", "").startswith("refs/tags/v"):
+        return {expected}
+    major, minor, patch = expected.split(".")
+    return {expected, f"{major}.{minor}.{int(patch) - 1}"}
+
+
 def _pain001_floor(root: Path, expected: str) -> list[str]:
     out: list[str] = []
+    allowed = _allowed_floors(expected)
     for name in _floor_sources(root):
         floors = _FLOOR.findall(_read(root, name) or "")
         if not floors and name in FLOOR_REQUIRED:
@@ -126,7 +136,7 @@ def _pain001_floor(root: Path, expected: str) -> list[str]:
         out.extend(
             f"{name}: pain001>={floor}, the suite is at {expected}"
             for floor in floors
-            if floor != expected
+            if floor not in allowed
         )
     return out
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-loader-mt101 logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-loader-mt101/v1/logos/pain001-loader-mt101.svg" alt="pain001-loader-mt101 logo" width="128" />
 </p>
 
 <h1 align="center">pain001-loader-mt101</h1>
@@ -13,14 +13,14 @@
 <p align="center">
   <a href="https://github.com/sebastienrousseau/pain001-loader-mt101/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/pain001-loader-mt101/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://pypi.org/project/pain001-loader-mt101/"><img src="https://img.shields.io/pypi/v/pain001-loader-mt101?style=for-the-badge&color=fc8d62&logo=python" alt="Registry" height="28" /></a>
-  <a href="https://sebastienrousseau.com/pain001-loader-mt101/"><img src="https://img.shields.io/badge/docs-sphinx-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://sebastienrousseau.com/pain001-loader-mt101/"><img src="https://img.shields.io/badge/docs-manual-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/pain001-loader-mt101"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/pain001-loader-mt101?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/pain001-loader-mt101/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.11%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.11 or newer" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-loader-mt101/v1/images/demo-0.0.97.gif" alt="pain001-loader-mt101 demo: the MT101 text in examples/01_minimal_parse.py, the pain.001 records it prints with party data redacted, then a :30: date of 30 February rejected with a ValueError" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-loader-mt101/v1/images/demo-0.0.98.gif" alt="pain001-loader-mt101 demo: the MT101 text in examples/01_minimal_parse.py, the pain.001 records it prints with party data redacted, then a :30: date of 30 February rejected with a ValueError" width="100%" />
 </p>
 
 ---
@@ -65,11 +65,11 @@
 pip install pain001-loader-mt101
 ```
 
-> **Latest release: v0.0.97**: released with pain001 0.0.97. The parser
-> and the records it emits are unchanged; the package now requires
-> pain001 0.0.97.
+> **Latest release: v0.0.98**: released with pain001 0.0.98. The parser
+> and the records it emits are unchanged; pre-tag CI keeps
+> `pain001 >= 0.0.97` until core 0.0.98 publishes to PyPI.
 
-The package pulls in [`pain001`][core] (0.0.97 or newer, below 1) and
+The package pulls in [`pain001`](https://github.com/sebastienrousseau/pain001) (0.0.97 or newer, below 1) and
 nothing else. There is no command-line entry point: it is a library.
 
 Because it is a pure-Python library with no CLI executable, standalone static
@@ -141,20 +141,20 @@ MT101 migration case.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [`pain001`][core] | Generation, validation, CLI and REST | The core library these records feed |
-| [`pain001-mcp`][mcp] | Model Context Protocol server | Agent tools for payment data |
-| [`pain001-lsp`][lsp] | Language Server Protocol server | Editor diagnostics for payment data |
+| [`pain001`](https://github.com/sebastienrousseau/pain001) | Generation, validation, CLI and REST | The core library these records feed |
+| [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server | Agent tools for payment data |
+| [`pain001-lsp`](https://github.com/sebastienrousseau/pain001-lsp) | Language Server Protocol server | Editor diagnostics for payment data |
 | **`pain001-loader-mt101`** | SWIFT MT101 loader plugin | A treasury or ERP system still emits MT101 |
-| [`pain001-loader-xlsx`][xlsx] | Excel loader plugin | Read `.xlsx` and `.xlsm` payment inputs |
-| [`pain001-mockbank`][mockbank] | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
-| [`pain001-plugin-template`][template] | Cookiecutter plugin scaffold | Develop an external loader or validator |
-| [`pain001-fast`][fast] | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
-| [pain001.com][site] | Website and browser demo | Browse documentation and try the library |
-| [`pain001-sdk-go`][sdk-go] | Go client for the REST API, tested with the conformance kit | Call the REST API from Go services |
-| [`pain001-sdk-java`][sdk-java] | Java client for the REST API, tested with the conformance kit | Call the REST API from JVM applications |
-| [`pain001-sdk-rust`][sdk-rust] | Rust client for the REST API, tested with the conformance kit | Call the REST API from Rust programs |
-| [`pain001-sdk-dotnet`][sdk-dotnet] | .NET client for the REST API, tested with the conformance kit | Call the REST API from .NET applications |
-| [`pain001-sdk-cpp`][sdk-cpp] | C++ client for the REST API, tested with the conformance kit | Call the REST API from C++ programs |
+| [`pain001-loader-xlsx`](https://github.com/sebastienrousseau/pain001-loader-xlsx) | Excel loader plugin | Read `.xlsx` and `.xlsm` payment inputs |
+| [`pain001-mockbank`](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
+| [`pain001-plugin-template`](https://github.com/sebastienrousseau/pain001-plugin-template) | Cookiecutter plugin scaffold | Develop an external loader or validator |
+| [`pain001-fast`](https://github.com/sebastienrousseau/pain001-fast) | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
+| [`pain001.com`](https://github.com/sebastienrousseau/pain001.github.io) | Website and browser demo | Browse documentation and try the library |
+| [`pain001-sdk-go`](https://github.com/sebastienrousseau/pain001-sdk-go) | Go client for the REST API, tested with the conformance kit | Call the REST API from Go services |
+| [`pain001-sdk-java`](https://github.com/sebastienrousseau/pain001-sdk-java) | Java client for the REST API, tested with the conformance kit | Call the REST API from JVM applications |
+| [`pain001-sdk-rust`](https://github.com/sebastienrousseau/pain001-sdk-rust) | Rust client for the REST API, tested with the conformance kit | Call the REST API from Rust programs |
+| [`pain001-sdk-dotnet`](https://github.com/sebastienrousseau/pain001-sdk-dotnet) | .NET client for the REST API, tested with the conformance kit | Call the REST API from .NET applications |
+| [`pain001-sdk-cpp`](https://github.com/sebastienrousseau/pain001-sdk-cpp) | C++ client for the REST API, tested with the conformance kit | Call the REST API from C++ programs |
 
 ---
 
@@ -262,7 +262,7 @@ Both run in CI on every pull request.
 ## When not to use pain001-loader-mt101
 
 - **Your batch is already rows or a spreadsheet.** Use the `pain001` core
-  loaders or [`pain001-loader-xlsx`][xlsx].
+  loaders or [`pain001-loader-xlsx`](https://github.com/sebastienrousseau/pain001-loader-xlsx).
 - **You have MT103.** That is a single transfer going to pacs.008; see
   [`pacs008-loader-mt103`](https://github.com/sebastienrousseau/pacs008-loader-mt103).
 - **You need FX legs, regulatory reporting or authorisation fields**
@@ -354,16 +354,4 @@ This project is dual-licensed under either:
 
 at your option. Dependencies keep their own licences.
 
-[core]: https://github.com/sebastienrousseau/pain001
-[mcp]: https://github.com/sebastienrousseau/pain001-mcp
-[lsp]: https://github.com/sebastienrousseau/pain001-lsp
-[xlsx]: https://github.com/sebastienrousseau/pain001-loader-xlsx
-[mockbank]: https://github.com/sebastienrousseau/pain001-mockbank
-[template]: https://github.com/sebastienrousseau/pain001-plugin-template
-[fast]: https://github.com/sebastienrousseau/pain001-fast
-[site]: https://github.com/sebastienrousseau/pain001.github.io
-[sdk-go]: https://github.com/sebastienrousseau/pain001-sdk-go
-[sdk-java]: https://github.com/sebastienrousseau/pain001-sdk-java
-[sdk-rust]: https://github.com/sebastienrousseau/pain001-sdk-rust
-[sdk-dotnet]: https://github.com/sebastienrousseau/pain001-sdk-dotnet
-[sdk-cpp]: https://github.com/sebastienrousseau/pain001-sdk-cpp
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.
