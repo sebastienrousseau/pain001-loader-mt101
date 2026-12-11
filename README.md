@@ -144,7 +144,7 @@ MT101 migration case.
 | [`pain001`](https://github.com/sebastienrousseau/pain001) | Generation, validation, CLI and REST | The core library these records feed |
 | [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server | Agent tools for payment data |
 | [`pain001-lsp`](https://github.com/sebastienrousseau/pain001-lsp) | Language Server Protocol server | Editor diagnostics for payment data |
-| **`pain001-loader-mt101`** | SWIFT MT101 loader plugin | A treasury or ERP system still emits MT101 |
+| **[`pain001-loader-mt101`](https://github.com/sebastienrousseau/pain001-loader-mt101)** | SWIFT MT101 loader plugin | A treasury or ERP system still emits MT101 |
 | [`pain001-loader-xlsx`](https://github.com/sebastienrousseau/pain001-loader-xlsx) | Excel loader plugin | Read `.xlsx` and `.xlsm` payment inputs |
 | [`pain001-mockbank`](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
 | [`pain001-plugin-template`](https://github.com/sebastienrousseau/pain001-plugin-template) | Cookiecutter plugin scaffold | Develop an external loader or validator |
