@@ -9,6 +9,7 @@ import argparse
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_SLUG = "sebastienrousseau/pain001-loader-mt101"
@@ -98,7 +99,7 @@ def _readme_image_errors(readme: Path) -> list[str]:
     return [
         f"README.md: raw GitHub image prohibited: {src}"
         for src in imgs
-        if "raw.githubusercontent.com" in src
+        if urlparse(src).hostname == "raw.githubusercontent.com"
     ]
 
 

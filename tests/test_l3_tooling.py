@@ -31,6 +31,7 @@ TYPED_CONST: int = 2
 _PRIVATE_CONST = 3
 _TYPED_PRIV: int = 4
 a, b = (1, 2)
+pass
 
 class _Hidden:
     pass
@@ -129,6 +130,20 @@ def top(x: int) -> int:
     monkeypatch.setattr(check_api, "_git", fake_git)
     assert check_api.baseline_tag(repo, "pkg") == "v0.0.2"
     assert check_api.main(["--root", str(repo), "--package", "pkg"]) == 1
+
+    def fake_git_clean(_root: Path, *args: str) -> str:
+        if args[:2] == ("tag", "--list"):
+            return "v0.0.2\n"
+        if args[:2] == ("ls-tree", "--name-only"):
+            return "pkg\n"
+        if args[:3] == ("ls-tree", "-r", "--name-only"):
+            return "pkg/__init__.py\n"
+        if args[0] == "show":
+            return "def f(a, b): pass\n"
+        return ""
+
+    monkeypatch.setattr(check_api, "_git", fake_git_clean)
+    assert check_api.main(["--root", str(repo), "--package", "pkg"]) == 0
 
 
 def test_check_api_dunder_main(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -272,10 +287,24 @@ def test_check_reproducible_all_branches(
     (sub / "a.whl").write_bytes(b"wheel")
     assert set(check_reproducible._digests(sub)) == {"a.whl"}
 
-    # Real reproducible double build on ROOT.
-    assert check_reproducible.main(["--root", str(ROOT)]) == 0
+    # Exercise build_once success and failure branches deterministically
+    # without requiring the optional `build` PyPI front-end in test-only envs.
+    real_run = subprocess.run
 
-    # Build failure branch.
+    def stub_build_run(
+        cmd: list[str], **kwargs: object
+    ) -> subprocess.CompletedProcess[str]:
+        if len(cmd) >= 5 and cmd[1:3] == ["-m", "build"]:
+            out_idx = cmd.index("--outdir") + 1
+            target_root = Path(cmd[-1])
+            if not (target_root / "pyproject.toml").is_file():
+                return subprocess.CompletedProcess(cmd, 1, "", "missing pyproject")
+            (Path(cmd[out_idx]) / "pkg-0.0.1-py3-none-any.whl").write_bytes(b"whl")
+            return subprocess.CompletedProcess(cmd, 0, "ok", "")
+        return real_run(cmd, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(subprocess, "run", stub_build_run)
+    assert check_reproducible.main(["--root", str(ROOT)]) == 0
     assert check_reproducible.main(["--root", str(tmp_path)]) == 1
 
     # Simulated non-deterministic build mismatch (different artifact sets & hashes).

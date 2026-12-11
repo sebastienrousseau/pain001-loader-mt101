@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
@@ -70,7 +71,9 @@ def test_every_image_is_an_absolute_url() -> None:
     sources = re.findall(r'(?:src|srcset)="([^"]+)"', _text())
     assert sources
     assert all(source.startswith("https://") for source in sources), sources
-    assert not any("raw.githubusercontent.com" in s for s in sources), sources
+    assert all(urlparse(s).hostname != "raw.githubusercontent.com" for s in sources), (
+        sources
+    )
 
 
 def test_the_quick_start_runs_and_validates() -> None:

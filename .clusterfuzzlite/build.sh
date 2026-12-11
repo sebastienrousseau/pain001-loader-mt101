@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # ClusterFuzzLite build script: compile every fuzz/fuzz_*.py harness into $OUT.
 
-pip3 install --require-hashes -r "$SRC/pain001-loader-mt101/requirements/fuzz.txt"
+pip3 install --require-hashes -r "$SRC/pain001-loader-mt101/requirements/runtime.txt"
+pip3 install --no-deps "$SRC/pain001-loader-mt101"
 
 for harness in "$SRC"/pain001-loader-mt101/fuzz/fuzz_*.py; do
   name="$(basename "$harness" .py)"
