@@ -9,6 +9,7 @@ moved off the version, so each check is seen to catch its own drift.
 from __future__ import annotations
 
 import importlib.util
+import re
 import runpy
 import shutil
 from pathlib import Path
@@ -131,15 +132,29 @@ def test_a_stale_security_table_fails(tree: Path) -> None:
     ]
 
 
+def _set_pyproject_dep(tree: Path, replacement: str) -> None:
+    path = tree / "pyproject.toml"
+    updated, count = re.subn(
+        r'"pain001 >= [^"]+"', replacement, path.read_text(encoding="utf-8"), count=1
+    )
+    assert count == 1
+    path.write_text(updated, encoding="utf-8")
+
+
+def _set_runtime_in_dep(tree: Path, replacement: str) -> None:
+    path = tree / "requirements/runtime.in"
+    updated, count = re.subn(
+        r"pain001>=[^\n]+", replacement, path.read_text(encoding="utf-8"), count=1
+    )
+    assert count == 1
+    path.write_text(updated, encoding="utf-8")
+
+
 def test_a_pain001_floor_below_the_release_fails(tree: Path) -> None:
     """The suite releases core first at one version: a floor below it lets
     an older core, with its older advisory floors, resolve."""
     v = _version(tree)
-    _rewrite(
-        tree / "pyproject.toml",
-        f'"pain001 >= {v}, < 1"',
-        '"pain001 >= 0.0.55, < 1"',
-    )
+    _set_pyproject_dep(tree, '"pain001 >= 0.0.55, < 1"')
     assert _script().problems(tree) == [
         f"pyproject.toml: pain001>=0.0.55, the suite is at {v}"
     ]
@@ -147,19 +162,35 @@ def test_a_pain001_floor_below_the_release_fails(tree: Path) -> None:
 
 def test_a_stale_runtime_in_floor_fails(tree: Path) -> None:
     v = _version(tree)
-    _rewrite(
-        tree / "requirements/runtime.in",
-        f"pain001>={v},<1",
-        "pain001>=0.0.55,<1",
-    )
+    _set_runtime_in_dep(tree, "pain001>=0.0.55,<1")
     assert _script().problems(tree) == [
         f"requirements/runtime.in: pain001>=0.0.55, the suite is at {v}"
     ]
 
 
-def test_a_missing_pain001_floor_fails(tree: Path) -> None:
+def test_previous_patch_floor_passes_on_branch_and_fails_on_tag(
+    tree: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Branch CI accepts ``patch - 1`` before Wave 1; tags enforce ``v``."""
     v = _version(tree)
-    _rewrite(tree / "pyproject.toml", f'"pain001 >= {v}, < 1"', '"pain001"')
+    major, minor, patch = v.split(".")
+    prev = f"{major}.{minor}.{int(patch) - 1}"
+    _set_pyproject_dep(tree, f'"pain001 >= {prev}, < 1"')
+    _set_runtime_in_dep(tree, f"pain001>={prev},<1")
+    monkeypatch.setenv("GITHUB_REF", f"refs/heads/feat/v{v}")
+    assert _script().problems(tree) == []
+    monkeypatch.setenv("GITHUB_REF", f"refs/tags/v{v}")
+    assert _script().problems(tree) == [
+        f"pyproject.toml: pain001>={prev}, the suite is at {v}",
+        f"requirements/runtime.in: pain001>={prev}, the suite is at {v}",
+    ]
+    _set_pyproject_dep(tree, f'"pain001 >= {v}, < 1"')
+    _set_runtime_in_dep(tree, f"pain001>={v},<1")
+    assert _script().problems(tree) == []
+
+
+def test_a_missing_pain001_floor_fails(tree: Path) -> None:
+    _set_pyproject_dep(tree, '"pain001"')
     assert _script().problems(tree) == ["pyproject.toml: no pain001>= floor"]
 
 

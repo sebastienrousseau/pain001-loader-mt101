@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This package's version follows the [`pain001`](https://github.com/sebastienrousseau/pain001)
 suite; the `0.0.1` release targets the `0.0.53` line of `pain001`.
 
+## [0.0.98] - 2026-12-11
+
+### Changed
+
+- Release 0.0.98 in lockstep with the pain001 suite; `parse_mt101` and its
+  emitted records behave identically to 0.0.97, keeping
+  `pain001 >= 0.0.97, < 1` on pre-tag branches until core 0.0.98 publishes on
+  PyPI while enforcing `0.0.98` on `refs/tags/v*` tag builds
+  (`scripts/verify_versions.py`, `.github/workflows/release.yml`).
+- Aligned `README.md` with the canonical portfolio standard: dedicated
+  `pain001-loader-mt101` logo on `cloudcdn.pro`, `docs-manual` badge,
+  `demo-0.0.98.gif` preview, 14-component ecosystem table, and linked author
+  copyright footer.
+- Hardened `.clusterfuzzlite/build.sh` to load the source tree via
+  `PYTHONPATH` atop hash-pinned `requirements/runtime.txt`, clearing OpenSSF
+  Scorecard `Pinned-Dependencies` alert #28.
+
 ## [0.0.97] - 2026-12-11
 
 ### Added
@@ -608,14 +625,14 @@ repository was missing.
 
 ### Added
 
-- `benches/bench_parse_mt101.py`. MT101 genuinely batches — sequence B
-  repeats once per instruction — so unlike the MT103 loader there is a
+- `benches/bench_parse_mt101.py`. MT101 genuinely batches - sequence B
+  repeats once per instruction - so unlike the MT103 loader there is a
   real scaling axis, and it is the one a payroll run moves along. Cost
   is linear across ten to five thousand instructions (exponent 1.03,
   roughly 6-8 µs each).
 - The benchmark prints the **record count** beside the timings. A loader
   that silently stopped after the first instruction would show a falling
-  µs/txn as the input grew — batching to read, dividing by work never
+  µs/txn as the input grew - batching to read, dividing by work never
   done in fact. The sibling `pain001-loader-mt103` behaves exactly that
   way because an MT103 carries one transfer, and the two are easy to
   assume alike.
@@ -639,7 +656,7 @@ repository was missing.
   transactions.** The 0.0.61 set measured one shape: a bare field list
   with a uniform transaction. Banks send that list wrapped in
   `{1:...}{2:...}{4: ... -}`, which is the only thing that exercises
-  `_unwrap_block4` — previously unbenchmarked. Measured at 1.10x a bare
+  `_unwrap_block4` - previously unbenchmarked. Measured at 1.10x a bare
   list.
 
   `_lookup` searches tag by tag, so the risk is it going quadratic in
@@ -648,15 +665,15 @@ repository was missing.
 
 - **`ruff format --check` in CI**, which `pain001-loader-xlsx` already
   enforced and this repo did not. Four files had drifted out of format
-  with nothing configured to notice — the same shape of gap as a
+  with nothing configured to notice - the same shape of gap as a
   lockfile nobody installs from.
 
 ## [0.0.61] - 2026-08-20
 
 Suite release with `pain001` 0.0.61. No change in this package.
 
-The core's 0.0.61 is a performance release — libxml2 XSD validation and
-a fix for quadratic CSV diagnostics — and neither touches the MT101
+The core's 0.0.61 is a performance release - libxml2 XSD validation and
+a fix for quadratic CSV diagnostics - and neither touches the MT101
 parser, which does its own parsing and does not go through either path.
 The version moves because every member of the suite ships the same
 number.
@@ -674,7 +691,7 @@ MT101 -> pain.001 mapping.
   had been numbered independently and reached `0.0.2` against a `0.0.60`
   core; both were defensible under the previous policy, but a user could
   not tell that apart from drift. Versions advance in `0.0.1` steps from
-  here and stay on the `0.0.x` line — `0.1.0` follows `0.0.999`.
+  here and stay on the `0.0.x` line - `0.1.0` follows `0.0.999`.
 
   `0.0.3` through `0.0.59` were never released for this package and
   never will be.
@@ -709,7 +726,7 @@ Companion to the
 [`pain001`](https://github.com/sebastienrousseau/pain001) core library.
 
 Public API: a single function `parse_mt101(text)` that returns a
-`list[dict]` — one record per sequence-B transaction — whose keys are
+`list[dict]` - one record per sequence-B transaction - whose keys are
 exactly the flat-record fields `pain001` validates against the
 `pain.001.001.09` JSON schema, so the records feed straight into
 pain.001 generation.

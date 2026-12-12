@@ -44,6 +44,7 @@ jobs:
             echo "Version mismatch; aborting." >&2
             exit 1
           fi
+          python3 scripts/verify_versions.py
 
       # Hash-pinned (OpenSSF Scorecard Pinned-Dependencies). hatchling is in
       # build.txt, so the build runs with --no-isolation and the backend is
