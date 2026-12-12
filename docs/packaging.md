@@ -16,13 +16,13 @@ source file carries an SPDX header.
 
 Python 3.11 or newer; full policy in [`POLICIES.md`](POLICIES.md). Pure Python
 with Hatchling (`hatchling >= 1.21`) as the PEP 517 build backend and one
-runtime dependency (`pain001 >= 0.0.97, < 1`). Standalone static (`musl`)
+runtime dependency (`pain001 >= 0.0.98, < 1`). Standalone static (`musl`)
 binaries are not applicable because this package is a pure-Python library with
 no CLI binary.
 
 ## Dependency pin model
 
-- `pyproject.toml` declares `pain001 >= 0.0.97, < 1` as the sole runtime
+- `pyproject.toml` declares `pain001 >= 0.0.98, < 1` as the sole runtime
   requirement.
 - `requirements/*.txt` are hash-pinned (`pip install --require-hashes`) from
   `requirements/*.in` via `uv pip compile --generate-hashes` and audited on

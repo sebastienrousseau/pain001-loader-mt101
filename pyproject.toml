@@ -31,7 +31,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "pain001 >= 0.0.97, < 1",
+    "pain001 >= 0.0.98, < 1",
 ]
 
 [project.optional-dependencies]

@@ -66,10 +66,9 @@ pip install pain001-loader-mt101
 ```
 
 > **Latest release: v0.0.98**: released with pain001 0.0.98. The parser
-> and the records it emits are unchanged; pre-tag CI keeps
-> `pain001 >= 0.0.97` until core 0.0.98 publishes to PyPI.
+> and the records it emits are unchanged; requires `pain001 >= 0.0.98`.
 
-The package pulls in [`pain001`](https://github.com/sebastienrousseau/pain001) (0.0.97 or newer, below 1) and
+The package pulls in [`pain001`](https://github.com/sebastienrousseau/pain001) (0.0.98 or newer, below 1) and
 nothing else. There is no command-line entry point: it is a library.
 
 Because it is a pure-Python library with no CLI executable, standalone static
@@ -85,7 +84,7 @@ and distro packaging instructions live in
 
 - Python 3.11 or newer, tested in CI on 3.11, 3.12, 3.13 and 3.14 on
   Linux and macOS ([toolchain policy](docs/POLICIES.md)).
-- `pain001` 0.0.97 or newer on the 0.x line.
+- `pain001` 0.0.98 or newer on the 0.x line.
 - Pure Python, so any platform CPython runs on.
 
 | Axis | Minimum toolchain policy |
